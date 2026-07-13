@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生活 · 个人超级成长仪表盘 v3.0</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body {
+            background-color: #030712;
+            color: #f3f4f6;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <header class="mb-8 border-b border-gray-800 pb-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h1 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-emerald-400">
+                        "生活" 个人超级成长系统 v3.0
+                    </h1>
+                    <p class="text-gray-400 text-sm mt-1">全栈核心 / 复合副业 / 敏捷容灾超级仪表盘（含固定瑜伽专栏）</p>
+                </div>
+                <div class="bg-gray-900 border border-purple-500/30 rounded-xl px-4 py-2 flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="text-xs text-purple-300 font-mono tracking-wider">最高战略：DevOps 冲刺</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 mb-8 backdrop-blur-sm">
+            <h2 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-3">🚨 容灾状态动态切换 (根据当前真实情况点击)</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <button onclick="switchMode('green')" id="btn-green" class="mode-btn px-4 py-3 rounded-xl border text-sm font-bold transition-all bg-emerald-950/40 border-emerald-500 text-emerald-400 shadow-lg shadow-emerald-500/10">
+                    🟢 正常绿灯周
+                </button>
+                <button onclick="switchMode('red')" id="btn-red" class="mode-btn px-4 py-3 rounded-xl border border-gray-800 bg-gray-950/20 text-gray-400 text-sm font-bold transition-all">
+                    🔴 突发加班红灯
+                </button>
+                <button onclick="switchMode('adhoc')" id="btn-adhoc" class="mode-btn px-4 py-3 rounded-xl border border-gray-800 bg-gray-950/20 text-gray-400 text-sm font-bold transition-all">
+                    🎨 人情/临时任务
+                </button>
+                <button onclick="switchMode('vacation')" id="btn-vacation" class="mode-btn px-4 py-3 rounded-xl border border-gray-800 bg-gray-950/20 text-gray-400 text-sm font-bold transition-all">
+                    ✈️ 彻底放飞度假
+                </button>
+            </div>
+            
+            <div class="mt-4 p-4 bg-gray-950/80 rounded-xl border border-gray-800/60">
+                <div class="flex items-center gap-2 text-sm font-semibold mb-2 text-indigo-400">
+                    <span>💡 当前状态行动指南：</span>
+                </div>
+                <p id="mode-desc" class="text-xs text-gray-400 mb-3">加载中...</p>
+                <ul id="task-list" class="space-y-2 text-sm">
+                    </ul>
+            </div>
+        </section>
+
+        <nav class="flex gap-2 border-b border-gray-800 mb-6 overflow-x-auto pb-1">
+            <button onclick="switchTab('routine')" id="tab-routine" class="tab-btn px-4 py-2 border-b-2 border-purple-500 text-purple-400 font-bold text-sm whitespace-nowrap">⏳ 精细化日程</button>
+            <button onclick="switchTab('blueprint')" id="tab-blueprint" class="tab-btn px-4 py-2 border-b-2 border-transparent text-gray-400 font-medium text-sm whitespace-nowrap">🗺️ 长期战役蓝图</button>
+            <button onclick="switchTab('energy')" id="tab-energy" class="tab-btn px-4 py-2 border-b-2 border-transparent text-gray-400 font-medium text-sm whitespace-nowrap">🔥 健身餐与舞蹈库</button>
+            <button onclick="switchTab('rules')" id="tab-rules" class="tab-btn px-4 py-2 border-b-2 border-transparent text-gray-400 font-medium text-sm whitespace-nowrap">🛡️ 容灾心态防线</button>
+        </nav>
+
+        <div id="content-routine" class="tab-content block space-y-6">
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="space-y-6">
+                    <div class="bg-gray-950 border border-gray-800 rounded-2xl p-5">
+                        <h3 class="text-base font-bold text-indigo-400 border-b border-gray-800 pb-2 mb-4 flex items-center justify-between">
+                            <span>📅 周一 / 周五 (硬核充电)</span>
+                            <span class="text-xs font-normal text-gray-500">20:30 - 23:00</span>
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex gap-3">
+                                <div class="text-xs font-mono text-gray-500 pt-0.5 whitespace-nowrap">20:30-22:30</div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-200">死磕 DevOps 证书</h4>
+                                    <p class="text-xs text-gray-400 mt-1">关闭弹窗，2小时进入深度心流。拿下你最硬核的技术壁垒牌！</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 border-t border-gray-900 pt-3">
+                                <div class="text-xs font-mono text-gray-500 pt-0.5 whitespace-nowrap">22:30-23:00</div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-200">随缘速写 & 读友人的书</h4>
+                                    <p class="text-xs text-gray-400 mt-1">随手画几笔脑子里的游戏角色轮廓；翻几页书，彻底断网睡觉。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-950 border border-purple-900/60 rounded-2xl p-5 shadow-lg shadow-purple-950/20">
+                        <h3 class="text-base font-bold text-purple-400 border-b border-gray-800 pb-2 mb-4 flex items-center justify-between">
+                            <span>🧘‍♀️ 星期三 (核心拉伸与微冲刺)</span>
+                            <span class="text-xs font-semibold text-purple-400 font-mono">固定瑜伽日</span>
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex gap-3">
+                                <div class="text-xs font-mono text-purple-400 pt-0.5 whitespace-nowrap">20:30-21:30</div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-purple-200 flex items-center gap-1.5">
+                                        <span>专业瑜伽修练</span>
+                                        <span class="text-[10px] bg-purple-950 text-purple-300 px-1.5 py-0.5 rounded-md">固定课</span>
+                                    </h4>
+                                    <p class="text-xs text-gray-400 mt-1">深度拉伸全身肌肉、开发身体控制力。这在为你的 MJ 舞蹈爆发力以及久坐颈椎进行完美的硬核修复！</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 border-t border-gray-900 pt-3">
+                                <div class="text-xs font-mono text-gray-500 pt-0.5 whitespace-nowrap">21:30-22:30</div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-200">DevOps 轻松小冲刺</h4>
+                                    <p class="text-xs text-gray-400 mt-1">借着瑜伽后极其清醒、放松的大脑，无压力看 1 节技术网课或刷几道题，高效转化。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-gray-950 border border-gray-800 rounded-2xl p-5">
+                        <h3 class="text-base font-bold text-emerald-400 border-b border-gray-800 pb-2 mb-4 flex items-center justify-between">
+                            <span>📅 周二 / 周四 (释放与流量实验)</span>
+                            <span class="text-xs font-normal text-gray-500">20:30 - 22:30</span>
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex gap-3">
+                                <div class="text-xs font-mono text-gray-500 pt-0.5 whitespace-nowrap">20:30-21:30</div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-200">以舞代练 (健身+MJ舞步)</h4>
+                                    <p class="text-xs text-gray-400 mt-1">结合 YouTube 教程力量训练，死磕 MJ Isolation 核心细节动作。</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 border-t border-gray-900 pt-3">
+                                <div class="text-xs font-mono text-gray-500 pt-0.5 whitespace-nowrap">21:30-22:30</div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-200">小红书协同输出</h4>
+                                    <p class="text-xs text-gray-400 mt-1">用白天碎片时间记录的“烂公司特征”故事梗，跟朋友快速对脚本，AI跑图发帖。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-950 border border-gray-800 rounded-2xl p-5">
+                        <h3 class="text-base font-bold text-amber-400 border-b border-gray-800 pb-2 mb-4 flex items-center justify-between">
+                            <span>⚡ 周末多栖循环 (六 / 日)</span>
+                            <span class="text-xs font-normal text-gray-500">点满多栖核心副业</span>
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex gap-3">
+                                <div class="text-xs font-mono text-amber-500/70 pt-0.5 whitespace-nowrap">10:30-12:00</div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-200">【上午】Keep Fit 高效运动</h4>
+                                    <p class="text-xs text-gray-400 mt-1">挥汗充凉，吃大包装拆分的高蛋白健身餐。下午画画绝对神采奕奕！</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 border-t border-gray-900 pt-3">
+                                <div class="text-xs font-mono text-amber-500/70 pt-0.5 whitespace-nowrap">13:00-17:00</div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-emerald-300">【下午】书法 cum 画画班</h4>
+                                    <p class="text-xs text-gray-400 mt-1">整整4小时的美学沉淀。练习写春联与独立游戏角色/海报手绘，实战复用！</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 border-t border-gray-900 pt-3">
+                                <div class="text-xs font-mono text-amber-500/70 pt-0.5 whitespace-nowrap">20:30-22:30</div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-200">【晚间】独立开发者模式 / 弹性补课池</h4>
+                                    <p class="text-xs text-gray-400 mt-1">无合伙人内耗。纯粹敲敲游戏代码；若周中因加班落下了 DevOps，在此填坑。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-blueprint" class="tab-content hidden space-y-6">
+            <div class="bg-gray-950 border border-gray-800 rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-gray-200 mb-6">🗓️ 2026 - 2027 长远跨界跃迁战役蓝图</h3>
+                <div class="relative border-l border-purple-900 ml-3 space-y-8 pb-4">
+                    <div class="relative pl-6">
+                        <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-indigo-500 rounded-full"></div>
+                        <h4 class="text-sm font-bold text-indigo-400">第一阶段：现在 — 2026年10月</h4>
+                        <p class="text-xs text-gray-300 mt-1 font-semibold">【战略核心：清空技术硬债务，蓄力流量】</p>
+                        <p class="text-xs text-gray-400 mt-1">全力拿下 DevOps 证书。周三结合瑜伽进行身体拉伸与修复。画画与独立游戏暂不背任何 KPI 负担，通过周末课保持手感。</p>
+                    </div>
+                    <div class="relative pl-6">
+                        <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-purple-500 rounded-full"></div>
+                        <h4 class="text-sm font-bold text-purple-400">第二阶段：2026年10月 — 2027年3月</h4>
+                        <p class="text-xs text-gray-300 mt-1 font-semibold">【战略核心：数据防线与独立游戏全面启动】</p>
+                        <p class="text-xs text-gray-400 mt-1">考取 Data Analyst (PowerBI)。脑力腾空后，全量开启独立游戏代码编写，利用小红书流量宣发导流。</p>
+                    </div>
+                    <div class="relative pl-6">
+                        <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-amber-500 rounded-full"></div>
+                        <h4 class="text-sm font-bold text-amber-400">第三阶段：2027年1月 — 2027年中</h4>
+                        <p class="text-xs text-gray-300 mt-1 font-semibold">【战略核心：新春副业现变与慈善舞台圆梦】</p>
+                        <p class="text-xs text-gray-400 mt-1">新春引爆“手写春联”变现。年中迎来慈善晚宴，你的 Michael Jackson 致敬舞台依靠前期健身、瑜伽积攒的爆发力与柔韧度引爆全场！</p>
+                    </div>
+                    <div class="relative pl-6">
+                        <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-emerald-500 rounded-full"></div>
+                        <h4 class="text-sm font-bold text-emerald-400">第四阶段：2027年中之后</h4>
+                        <p class="text-xs text-gray-300 mt-1 font-semibold">【战略核心：AI时代的超级个体护城河】</p>
+                        <p class="text-xs text-gray-400 mt-1">拒绝花2-3年去硬啃老旧核算会计ACCA的13门法条。此时你已经是顶级的复合超级个体，用AI放大商业产出，降维打击市场！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-energy" class="tab-content hidden space-y-6">
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-gray-950 border border-gray-800 rounded-2xl p-5">
+                    <h3 class="text-base font-bold text-emerald-400 border-b border-gray-800 pb-2 mb-4 flex items-center justify-between">
+                        <span>🍲 RM 8-10 打工人“轻食厨房”餐单</span>
+                        <span class="text-xs font-mono bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded">大包装更省钱</span>
+                    </h3>
+                    <div class="space-y-3 text-xs text-gray-300">
+                        <p class="font-bold text-gray-200">🛠️ 核心工具：MR.DIY电煮锅 (偷温神器) + 空气炸锅 + 微波炉</p>
+                        <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800">
+                            <span class="font-bold text-emerald-300">🥩 方案 A：高蛋白空气炸锅极速盘</span>
+                            <ul class="list-disc list-inside mt-1 space-y-1 text-gray-400">
+                                <li>冷冻鸡胸肉分装 (150g~200g) → 约 RM 2.50 - RM 3.00</li>
+                                <li>空气炸锅直接炸熟，撒少许黑胡椒/盐</li>
+                                <li>番薯 (微波炉叮) + 西兰花 (电煮锅烫) → 约 RM 2.00</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800">
+                            <span class="font-bold text-sky-300">🥚 方案 B：偷温锅快手饱腹杂烩</span>
+                            <ul class="list-disc list-inside mt-1 space-y-1 text-gray-400">
+                                <li>鸡蛋两颗 (白水蛋) + 豆腐半块 → 约 RM 2.00</li>
+                                <li>大白菜/金针菇 (大量纤维饱腹) 丢锅慢煮 → 约 RM 1.50</li>
+                                <li>配马铃薯/马铃薯泥作为主食碳水 → 约 RM 1.00</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-950 border border-gray-800 rounded-2xl p-5">
+                    <h3 class="text-base font-bold text-purple-400 border-b border-gray-800 pb-2 mb-4 flex items-center justify-between">
+                        <span>🕺 零基础 Michael Jackson 隔离特训库</span>
+                        <span class="text-xs bg-purple-950 text-purple-400 px-2 py-0.5 rounded">YouTube 精准搜索</span>
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="bg-gray-900/40 p-3 rounded-xl border border-gray-800/80">
+                            <h4 class="text-xs font-bold text-purple-300">🟢 第一课：头部与颈部平移 (Head & Neck)</h4>
+                            <p class="text-xs text-gray-400 mt-1 font-mono bg-black/40 p-1 rounded">How to do Head Isolations for Beginners | Dance Tutorials Mihran</p>
+                        </div>
+                        <div class="bg-gray-900/40 p-3 rounded-xl border border-gray-800/80">
+                            <h4 class="text-xs font-bold text-purple-300">🟢 第二课：胸部肌肉开发 (Chest Isolation)</h4>
+                            <p class="text-xs text-gray-400 mt-1 font-mono bg-black/40 p-1 rounded">How To Isolate Your Chest STEEZY Studio</p>
+                        </div>
+                        <div class="bg-gray-900/40 p-3 rounded-xl border border-gray-800/80">
+                            <h4 class="text-xs font-bold text-purple-300">🟢 第三课：MJ招牌定格与经典律动</h4>
+                            <p class="text-xs text-gray-400 mt-1 font-mono bg-black/40 p-1 rounded">Anthony King Michael Jackson Dance Tutorial</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-rules" class="tab-content hidden space-y-6">
+            <div class="bg-gray-950 border border-gray-800 rounded-2xl p-6 space-y-4">
+                <h3 class="text-base font-bold text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-amber-400 mb-2">🛡️ 敏捷容灾三条不垮红线 (人生账本底层心法)</h3>
+                
+                <div class="flex gap-4 items-start bg-gray-900/30 p-4 rounded-xl border border-gray-800">
+                    <div class="text-2xl mt-1">🧠</div>
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-200">一、突发人情 / 临时任务 ＝ 技能借力复用</h4>
+                        <p class="text-xs text-gray-400 mt-1">不论是临时帮朋友处理紧急大项目、帮人剪视频，还是生活中的各种紧急插曲，这绝不是浪费时间。它本身就是最高强度的实战演练！直接归入你当周的“商业/设计实战 KPI”，本周硬核任务全部无痛暂停，0罪恶感！</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 items-start bg-gray-900/30 p-4 rounded-xl border border-gray-800">
+                    <div class="text-2xl mt-1">📉</div>
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-200">二、坏账直接核销，下周绝不双倍加算</h4>
+                        <p class="text-xs text-gray-400 mt-1">如果这周连着大加班数天，或者周末通宵大肆放飞，错过的进度叫“坏账”。下周开始时【绝对不要】安排两倍工作量去补齐债务！直接划掉坏账，下周依然按原始进度走，大盘绝不会崩溃。</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 items-start bg-gray-900/30 p-4 rounded-xl border border-gray-800">
+                    <div class="text-2xl mt-1">🚫</div>
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-200">三、保底防御守则 — Never Miss Twice</h4>
+                        <p class="text-xs text-gray-400 mt-1">你可以因为大项目或者人情琐事，导致整整一周不碰 DevOps 书本。但【下周】无论如何你必须摸它一下，哪怕只是在周一晚上看 5 分钟，也算打破断档魔咒。只要连续两周完全断档，大脑就会执行“放弃”清空指令。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const tasks = {
+            green: {
+                desc: "生活与工作绿灯通行，按部就班高效推进。周三享受固定的瑜伽疗愈，今晚准备进入深度心流！",
+                items: [
+                    "⏱️ 晚上 20:30 雷打不动上线！一/五 死磕 DevOps；二/四 健身练舞与小红书协同更新。",
+                    "🧘‍♀️ 星期三晚上 20:30-21:30：固定瑜伽班，拉伸肌肉、排解一周疲劳，随后进行 1 小时 DevOps 微冲刺。",
+                    "🎨 周末 13:00-17:00 准时出席书法画画班；上午 10:30 Keep Fit 运动充能。",
+                    "📖 睡前随手图画几笔独立游戏角色；翻2页朋友送的书，睡觉。"
+                ]
+            },
+            red: {
+                desc: "突发大加班、公司紧急赶 project 或被紧急家事劫持！立刻触发红色保底机制，停止高耗能硬核任务。",
+                items: [
+                    "🛑 强制熔断：今晚立刻暂停一切高强度的深度脑力任务（如复习DevOps、写独立游戏代码），不背任何进度债！",
+                    "🧘‍♂️ 瑜伽例外：如果是周三遇到了轻微加班，尽量赶上瑜伽的后半部分，或者在家拉伸。如果是大加班，则彻底休息。",
+                    "🎯 坏账心理：今晚没学习没有任何罪恶感，目标就是好好睡觉，漏掉的进度周末晚上视精力再补。"
+                ]
+            },
+            adhoc: {
+                desc: "突发人情债、或者砸过来不得不处理的临时任务。触发技能复用状态，停止考证进度。",
+                items: [
+                    "🎨 借力打力：本周全面熔断 DevOps 考证和小红书。把当前的临时紧急任务直接当做你的“核心实战项目”！",
+                    "🔥 技能复用：任何临时项目都在磨练你的综合商业软实力，这在为你未来的独立游戏打下绝佳根基。",
+                    "🧘‍♂️ 柔韧保底：因处理突发任务极易长时间紧绷，周三的瑜伽尽量保留（如果是身体/人情任务冲突则随缘），睡前拉伸。"
+                ]
+            },
+            vacation: {
+                desc: "彻底休年假远行、或者周末安排了全天外出大肆聚会。强制切断连接，满血充电！",
+                items: [
+                    "💻 技术封钩：不带笔记本，不敲代码。周末的书法画画课、周三的瑜伽课提早向老师告假，下周再跟进度。",
+                    "🏖️ 随性充能：把朋友送的那本书塞进旅行箱，在海滩、机场或咖啡馆无聊时随手翻翻。",
+                    "📸 故事收集：聚会或度假时遇到的任何抽象人事物，用手机记下，这都是未来小红书的爆款 AI 跑图素材！"
+                ]
+            }
+        };
+
+        function switchMode(mode) {
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.className = "mode-btn px-4 py-3 rounded-xl border border-gray-800 bg-gray-950/20 text-gray-400 text-sm font-bold transition-all";
+            });
+            
+            const activeBtn = document.getElementById(`btn-${mode}`);
+            if(mode === 'green') activeBtn.className = "mode-btn px-4 py-3 rounded-xl border text-sm font-bold transition-all bg-emerald-950/40 border-emerald-500 text-emerald-400 shadow-lg shadow-emerald-500/10";
+            if(mode === 'red') activeBtn.className = "mode-btn px-4 py-3 rounded-xl border text-sm font-bold transition-all bg-red-950/40 border-red-500 text-red-400 shadow-lg shadow-red-500/10";
+            if(mode === 'adhoc') activeBtn.className = "mode-btn px-4 py-3 rounded-xl border text-sm font-bold transition-all bg-amber-950/40 border-amber-500 text-amber-400 shadow-lg shadow-amber-500/10";
+            if(mode === 'vacation') activeBtn.className = "mode-btn px-4 py-3 rounded-xl border text-sm font-bold transition-all bg-sky-950/40 border-sky-500 text-sky-400 shadow-lg shadow-sky-500/10";
+
+            document.getElementById('mode-desc').innerText = tasks[mode].desc;
+            const listContainer = document.getElementById('task-list');
+            listContainer.innerHTML = '';
+            tasks[mode].items.forEach(task => {
+                const li = document.createElement('li');
+                li.className = "flex items-start gap-2 text-gray-300";
+                li.innerHTML = `<span class="text-purple-400 text-xs mt-1">◆</span> <span>${task}</span>`;
+                listContainer.appendChild(li);
+            });
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-4 py-2 border-b-2 border-transparent text-gray-400 font-medium text-sm whitespace-nowrap";
+            });
+            document.getElementById(`tab-${tabId}`).className = "tab-btn px-4 py-2 border-b-2 border-purple-500 text-purple-400 font-bold text-sm whitespace-nowrap";
+
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.className = "tab-content hidden space-y-6";
+            });
+            document.getElementById(`content-${tabId}`).className = "tab-content block space-y-6";
+        }
+
+        window.onload = function() {
+            switchMode('green');
+        }
+    </script>
+</body>
+</html>
